@@ -1,0 +1,74 @@
+---
+import Guide from '../layouts/Guide.astro';
+---
+<Guide
+  title="Official Resources"
+  description="The authoritative DoD sources behind everything on this site. When in doubt, these win."
+>
+  <div class="callout note">
+    <strong>Bookmark these, not us.</strong> This site explains; these sites decide. Anything
+    here that contradicts an official source below is our bug — <a
+    href="https://github.com/danielneustadter/militarysmartcards.com/issues">report it</a>.
+  </div>
+
+  <h2>Certificates &amp; PKI</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Resource</th><th>What it's for</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><a href="https://public.cyber.mil/pki-pke/" rel="noopener">DoD Cyber Exchange — PKI/PKE</a></td>
+          <td>The only legitimate source for DoD certificates, certificate installers, and PKI end-user tools.</td>
+        </tr>
+        <tr>
+          <td><a href="https://crl.gds.disa.mil/" rel="noopener">DoD Certificate Services</a></td>
+          <td>Certificate revocation lists and CA certificate downloads straight from DISA.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Your card &amp; your records</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Resource</th><th>What it's for</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><a href="https://idco.dmdc.osd.mil/idco/" rel="noopener">ID Card Office Online (IDCO)</a></td>
+          <td>Self-service certificate updates, email address changes, PIV activation — and the RAPIDS office locator with appointment booking.</td>
+        </tr>
+        <tr>
+          <td><a href="https://milconnect.dmdc.osd.mil/" rel="noopener">milConnect</a></td>
+          <td>Your DEERS record, benefits information, and personnel self-service.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Getting help</h2>
+  <ul>
+    <li>
+      <strong>Problems with a specific system</strong> (webmail, travel, personnel portals):
+      contact <em>that system's</em> help desk — listed on its login page. Your computer being
+      set up correctly does not create accounts or grant access.
+    </li>
+    <li>
+      <strong>Card, PIN, and certificate-on-card issues:</strong> a RAPIDS ID card office
+      (book via IDCO above).
+    </li>
+    <li>
+      <strong>Setup questions this site doesn't answer:</strong>
+      <a href="https://github.com/danielneustadter/militarysmartcards.com/issues">open an issue</a>
+      and help us fill the gap.
+    </li>
+  </ul>
+
+  <h2>Verifying links</h2>
+  <p>
+    Official DoD web resources live under <code>.mil</code> domains. Before entering anything
+    sensitive or downloading certificates, check the address bar: <code>public.cyber.mil</code>,
+    <code>idco.dmdc.osd.mil</code>, and <code>milconnect.dmdc.osd.mil</code> are the real things.
+    Lookalike domains are a known phishing pattern — a legitimate DoD service will never
+    ask for your PIN or password by email.
+  </p>
+</Guide>

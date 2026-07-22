@@ -1,0 +1,95 @@
+---
+import Guide from '../layouts/Guide.astro';
+---
+<Guide
+  title="Frequently Asked Questions"
+  description="Quick answers to the questions that come up over and over."
+>
+  <h2>Can I check my military email from home?</h2>
+  <p>
+    It depends on your service's current policy, and policies have tightened. Several
+    services have restricted webmail and collaboration access from non-government
+    computers in recent years, and rules differ between branches and even between
+    applications. If your CAC setup is correct but a mail or Teams-style portal turns
+    you away, check your service's current access policy before debugging further —
+    the block may be intentional and no setting on your computer will change it.
+  </p>
+
+  <h2>Do I need to buy any software?</h2>
+  <p>
+    No. The certificates are free from DISA, every OS's smart card support is built in
+    or free (OpenSC), and Adobe Acrobat Reader's signing features are free. Be
+    suspicious of anyone selling "CAC software" for basic access.
+  </p>
+
+  <h2>Why does the certificate picker show me two or three certificates?</h2>
+  <p>
+    Your card carries separate certificates for authentication, signing, and encryption.
+    For website logins, pick the <strong>authentication</strong> certificate — usually the one
+    displaying your 10-digit DoD ID number rather than an email address.
+    <a href="/getting-started/">More on the three certificates</a>.
+  </p>
+
+  <h2>What's my DoD ID / EDIPI and where do I find it?</h2>
+  <p>
+    The 10-digit number printed on the back of your CAC (and encoded in your
+    authentication certificate). Some systems display your identity as
+    <code>1234567890@mil</code> — that's the same number.
+  </p>
+
+  <h2>I got a new CAC and now nothing works.</h2>
+  <p>
+    Normal, annoying, and fixable. A new card means new certificates: fully restart your
+    browsers so they enumerate the new card, re-select certificates where apps had
+    cached the old ones (Outlook S/MIME settings especially), and re-register with
+    portals that pinned your old certificate. To read old encrypted email you'll need
+    to <a href="/signing/#email">recover your previous encryption keys</a>.
+  </p>
+
+  <h2>Can someone steal my identity if I lose my CAC?</h2>
+  <p>
+    The private keys are locked behind your PIN, and three wrong guesses freeze the
+    card, so a lost card is not an instant compromise. Report the loss to your chain of
+    command / security office promptly so the certificates get revoked, and get a
+    replacement at a RAPIDS office.
+  </p>
+
+  <h2>Does my CAC work in a virtual machine?</h2>
+  <p>
+    Yes — VMware, VirtualBox, Parallels, and Windows VMs on Apple-silicon Macs can all
+    pass a USB reader through to the guest. Attach the reader to the VM (not the host)
+    in the VM's USB settings, then set up the guest OS normally. One gotcha: only one
+    OS can own the reader at a time.
+  </p>
+
+  <h2>What about Windows on ARM, or Apple silicon?</h2>
+  <p>
+    Both fine. CCID readers are driverless and architecture-independent, and native
+    smart card stacks on current Windows-on-ARM and Apple-silicon macOS work the same
+    as on x86 machines.
+  </p>
+
+  <h2>Is it safe to enter my PIN on my personal computer?</h2>
+  <p>
+    The PIN prompt comes from your operating system or local software, and the PIN goes
+    only to the card itself — that's by design. What you should <em>never</em> do is type
+    your PIN into a website form. No legitimate DoD site asks for a CAC PIN in a web
+    page.
+  </p>
+
+  <h2>Why did something that worked last month suddenly break?</h2>
+  <p>The usual suspects, in order of likelihood:</p>
+  <ul>
+    <li>A browser or OS update changed behavior — restart, then re-check <a href="/browsers/">browser settings</a>.</li>
+    <li>DISA rotated certificate authorities — <a href="/dod-certificates/">reinstall the current DoD certificates</a>.</li>
+    <li>The website changed its requirements or its policy — check with that system's help desk.</li>
+    <li>Your certificates expired — check the dates on the card.</li>
+  </ul>
+
+  <h2>Who runs this site?</h2>
+  <p>
+    It's an open-source community resource — see <a href="/about/">About</a>. It is not a DoD
+    site, collects nothing from you, and exists because setting up a CAC at home
+    shouldn't require archaeology.
+  </p>
+</Guide>

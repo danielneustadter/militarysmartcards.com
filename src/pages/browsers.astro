@@ -1,0 +1,109 @@
+---
+import Guide from '../layouts/Guide.astro';
+---
+<Guide
+  title="Browser Setup"
+  description="Edge, Chrome, and Safari mostly just work. Firefox needs a nudge. Here's the full picture for every browser and OS."
+>
+  <h2>The one-table summary</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Browser</th><th>Windows</th><th>macOS</th><th>Linux</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Edge</strong></td>
+          <td>Works natively</td>
+          <td>Works natively</td>
+          <td>Needs NSS module</td>
+        </tr>
+        <tr>
+          <td><strong>Chrome</strong></td>
+          <td>Works natively</td>
+          <td>Works natively</td>
+          <td>Needs NSS module</td>
+        </tr>
+        <tr>
+          <td><strong>Safari</strong></td>
+          <td>—</td>
+          <td>Works natively</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><strong>Firefox</strong></td>
+          <td>One setting</td>
+          <td>One setting</td>
+          <td>Add PKCS#11 module</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    "Works natively" means the browser reads certificates from the operating system's
+    store, so once you've done your <a href="/setup/windows/">OS setup</a> and installed the
+    <a href="/dod-certificates/">DoD certificates</a>, there is nothing browser-specific to do.
+  </p>
+
+  <h2 id="firefox">Firefox</h2>
+  <p>
+    Firefox historically kept its own certificate world, separate from the OS. Modern
+    Firefox can borrow the operating system's client certificates with one preference:
+  </p>
+  <ol class="steps">
+    <li>
+      <strong>Open advanced preferences</strong>
+      Type <code>about:config</code> in the address bar and accept the warning.
+    </li>
+    <li>
+      <strong>Enable OS client certificates</strong>
+      Search for <code>security.osclientcerts.autoload</code> and set it to <strong>true</strong>. On
+      Windows and macOS this makes your CAC (already known to the OS) visible to Firefox.
+    </li>
+    <li>
+      <strong>Trust the DoD roots</strong>
+      Firefox also keeps its own <em>root</em> store. Either enable
+      <code>security.enterprise_roots.enabled</code> (uses OS-installed roots), or import the DoD
+      PEM bundle under Settings → Privacy &amp; Security → Certificates → View
+      Certificates → Authorities → Import.
+    </li>
+    <li>
+      <strong>Restart Firefox and test</strong>
+      Visit a CAC site; the certificate picker should now include your card.
+    </li>
+  </ol>
+  <p>
+    <strong>On Linux</strong>, instead of step 2, register OpenSC as a security device:
+    Settings → Privacy &amp; Security → Security Devices → Load, name it
+    <em>OpenSC</em>, and point it at <code>opensc-pkcs11.so</code> (commonly in
+    <code>/usr/lib/x86_64-linux-gnu/</code> or <code>/usr/lib64/</code>).
+  </p>
+
+  <h2 id="linux-nss">Chrome &amp; Edge on Linux</h2>
+  <p>
+    Chromium-family browsers on Linux read client certificates from an NSS database in
+    your home directory. Load the OpenSC module into it once and every Chromium-family
+    browser picks it up:
+  </p>
+  <pre><code># Close all Chrome/Edge windows first
+modutil -dbdir sql:$HOME/.pki/nssdb \
+  -add "OpenSC" -libfile /usr/lib/x86_64-linux-gnu/opensc-pkcs11.so
+
+# Confirm
+modutil -dbdir sql:$HOME/.pki/nssdb -list</code></pre>
+
+  <h2>Certificate picker tips</h2>
+  <ul>
+    <li><strong>Pick the authentication certificate</strong> — the one showing your 10-digit DoD ID — for website logins.</li>
+    <li><strong>Wrong choice cached?</strong> Browsers remember your selection per-site for the session. Fully close the browser and retry to get a fresh picker.</li>
+    <li><strong>Multiple cards over the years?</strong> Expired identities can linger in pickers. Check the expiration date shown in the picker and choose the current one.</li>
+  </ul>
+
+  <div class="callout note">
+    <strong>Internet Explorer is gone,</strong> and every "IE settings" ritual from older CAC
+    guides went with it. If a site still claims to require IE, it will usually work in
+    Edge — and if it truly doesn't, that's the site owner's problem to fix, not yours.
+  </div>
+
+  <p>Next: <a href="/signing/">signing PDFs and email</a>.</p>
+</Guide>
