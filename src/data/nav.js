@@ -21,6 +21,7 @@ export const navGroups = [
     label: 'Using Your CAC',
     items: [
       { href: '/signing/', title: 'Signing PDFs & Email' },
+      { href: '/af-vdi/', title: 'Air Force VDI (EITaaS)' },
       { href: '/mobile/', title: 'Phones & Tablets' },
     ],
   },
