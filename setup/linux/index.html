@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAC setup on Linux | MilitarySmartCards.com</title>
+<meta name="description" content="Use a DoD CAC on Linux with pcscd and OpenSC, add the DoD certificates, and connect Firefox and Chromium-based browsers through NSS and p11-kit.">
+<link rel="canonical" href="https://militarysmartcards.com/setup/linux/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1f4fbf">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MilitarySmartCards.com">
+<meta property="og:title" content="CAC setup on Linux | MilitarySmartCards.com">
+<meta property="og:description" content="Use a DoD CAC on Linux with pcscd and OpenSC, add the DoD certificates, and connect Firefox and Chromium-based browsers through NSS and p11-kit.">
+<meta property="og:url" content="https://militarysmartcards.com/setup/linux/">
+<meta property="og:image" content="https://militarysmartcards.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MilitarySmartCards.com: unofficial CAC setup guides">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="2" y="5" width="28" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="6" y="10" width="8" height="7" rx="1.5" fill="currentColor"/><path d="M18 12h8M18 16h8M6 22h20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span>Military<strong>SmartCards</strong></span>
+    </a>
+    <nav class="top-nav" aria-label="Main">
+      <ul>
+        <li><a href="/getting-started/">Get started</a></li>
+        <li><a href="/dod-certificates/">Certificates</a></li>
+        <li><a href="/setup/windows/">Windows</a></li>
+        <li><a href="/setup/mac/">macOS</a></li>
+        <li><a href="/setup/linux/" aria-current="page">Linux</a></li>
+        <li><a href="/troubleshooting/">Troubleshooting</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="search-open" hidden aria-label="Search this site" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="label-text">Search</span><span class="kbd-hint" aria-hidden="true">/</span>
+      </button>
+      <button type="button" class="icon-btn" id="theme-toggle" hidden aria-label="Switch theme">
+        <svg class="theme-icon-light" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="container guide-shell">
+  <aside class="sidebar">
+    <details class="sidebar-details" open>
+      <summary>All guides</summary>
+      <nav class="sidebar-nav" aria-label="Guides">
+        <div class="nav-group">
+          <p class="nav-group-title">Start here</p>
+          <ul>
+            <li><a href="/getting-started/">Getting started</a></li>
+            <li><a href="/cac-readers/">Card readers</a></li>
+            <li><a href="/dod-certificates/">DoD certificates</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <p class="nav-group-title">Set up your device</p>
+          <ul>
+            <li><a href="/setup/windows/">Windows</a></li>
+            <li><a href="/setup/mac/">macOS</a></li>
+            <li><a href="/setup/linux/" aria-current="page">Linux</a></li>
+            <li><a href="/mobile/">ChromeOS and mobile</a></li>
+            <li><a href="/browsers/">Browsers</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <p class="nav-group-title">Use your CAC</p>
+          <ul>
+            <li><a href="/signing/">Signing PDFs and email</a></li>
+            <li><a href="/af-vdi/">Air Force VDI</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <p class="nav-group-title">Help</p>
+          <ul>
+            <li><a href="/troubleshooting/">Troubleshooting</a></li>
+            <li><a href="/faq/">FAQ</a></li>
+            <li><a href="/resources/">Resources</a></li>
+            <li><a href="/about/">About</a></li>
+          </ul>
+        </div>
+      </nav>
+    </details>
+  </aside>
+  <main id="main" class="guide-main">
+    <article class="prose">
+      <header class="page-header">
+        <p class="eyebrow">Set up your device</p>
+        <h1>CAC setup on Linux</h1>
+        <p class="lede">Use a DoD CAC on Linux with pcscd and OpenSC, add the DoD certificates, and connect Firefox and Chromium-based browsers through NSS and p11-kit.</p>
+      </header>
+<h2 id="pieces">The pieces</h2>
+<ul>
+  <li><strong>pcscd</strong> (PC/SC Lite) talks to the USB reader, with the <strong>ccid</strong> driver.</li>
+  <li><strong>OpenSC</strong> understands CAC and PIV cards and exposes them through a PKCS#11 module, <code>opensc-pkcs11.so</code>.</li>
+  <li><strong>NSS and p11-kit</strong> connect that module to Firefox and Chromium-based browsers.</li>
+  <li><strong>The DoD certificates</strong>, the same trust anchors as every other OS.</li>
+</ul>
+
+<h2 id="install">1. Install the packages</h2>
+<pre><code># Debian, Ubuntu, Mint, Pop!_OS
+sudo apt install pcscd libccid pcsc-tools opensc libnss3-tools
+
+# Fedora, RHEL, Rocky, Alma
+sudo dnf install pcsc-lite pcsc-lite-ccid pcsc-tools opensc nss-tools
+
+# Arch, Manjaro
+sudo pacman -S pcsclite ccid pcsc-tools opensc nss</code></pre>
+<p class="small">Package names are current for mainstream releases at the time of review. On openSUSE use <code>zypper</code> with <code>pcsc-lite pcsc-ccid opensc mozilla-nss-tools</code>.</p>
+
+<h2 id="service">2. Start the smart card service</h2>
+<pre><code>sudo systemctl enable --now pcscd.socket</code></pre>
+<p>The socket starts <code>pcscd</code> on demand whenever an app asks for the reader.</p>
+
+<h2 id="check">3. Check the reader and card</h2>
+<pre><code># Shows the reader and the card's ATR when inserted. Ctrl+C to exit.
+pcsc_scan
+
+# OpenSC: list slots and the certificates on the card (no PIN needed)
+pkcs11-tool --list-slots
+pkcs11-tool --list-objects --type cert</code></pre>
+<p>If you see your certificates here, the hardware side works and anything left is browser configuration.</p>
+<div class="callout danger">
+  <p><strong>Careful with PIN attempts on the command line.</strong> Commands with <code>--login</code> use real PIN attempts. Three wrong PINs lock the card, and scripts that retry can lock it in seconds. Never loop a login.</p>
+</div>
+
+<h2 id="certs">4. Install the DoD certificates</h2>
+<p>Use <a href="/dod-certificates/#fossroot">fossroot</a> (AppImage, <code>.deb</code> and <code>.rpm</code> available) or the <a href="/dod-certificates/#linux">manual bundle steps</a> to add the DoD CAs to the system trust store.</p>
+
+<h2 id="browser">5. Connect your browser</h2>
+<p>Check first whether p11-kit already exposes OpenSC. Fedora and other p11-kit based systems often make the card visible to NSS applications automatically.</p>
+<pre><code>p11-kit list-modules | grep -i -A2 opensc</code></pre>
+<p><strong>Chrome, Chromium, Edge, Brave (NSS database).</strong> Close the browser, then register OpenSC in your NSS database. Chromium 146 and later create the database in <code>~/.local/share/pki/nssdb</code>, but keep using <code>~/.pki/nssdb</code> if it already exists. This snippet picks the right one:</p>
+<pre><code># Find the OpenSC module on your system
+LIB=$(find /usr/lib* -name opensc-pkcs11.so 2>/dev/null | head -n 1); echo "$LIB"
+
+# Pick the NSS database Chromium uses
+DB="$HOME/.pki/nssdb"; [ -d "$DB" ] || DB="$HOME/.local/share/pki/nssdb"
+mkdir -p "$DB"
+[ -f "$DB/cert9.db" ] || certutil -d "sql:$DB" -N --empty-password
+
+# Register OpenSC (press Enter if asked to confirm)
+modutil -dbdir "sql:$DB" -add "OpenSC" -libfile "$LIB"
+modutil -dbdir "sql:$DB" -list</code></pre>
+<p><strong>Firefox</strong> has its own Security Devices setting. See <a href="/browsers/#linux">Firefox on Linux</a>.</p>
+
+<h2 id="snap-flatpak">Snap and Flatpak browsers</h2>
+<p>Ubuntu ships Firefox and Chromium as snaps, which are sandboxed. Smart cards work in a snap browser only after you connect the <code>pcscd</code> interface, and only with modules the sandbox can load (OpenSC works):</p>
+<pre><code>sudo snap connect firefox:pcscd</code></pre>
+<p>Then load the module in Firefox by typing the full path (for example <code>/usr/lib/x86_64-linux-gnu/opensc-pkcs11.so</code>) instead of using the Browse button. If it still fails, a non-snap browser (such as Firefox from Mozilla's own APT repository or a distro package) avoids the sandbox entirely. Details: <a href="https://discourse.ubuntu.com/t/enable-smart-cards-in-snapped-browsers/57471" rel="noopener">Ubuntu: enable smart cards in snapped browsers</a>. Flatpak browsers have similar limits.</p>
+
+<h2 id="issues">Common Linux issues</h2>
+<ul>
+  <li><strong><code>pcsc_scan</code> shows no reader:</strong> the <code>ccid</code> driver package is missing or <code>pcscd</code> is not running. Replug the reader after installing.</li>
+  <li><strong>Reader visible, no certificates:</strong> update OpenSC. Newer cards sometimes need a newer OpenSC than an older distro ships.</li>
+  <li><strong>Works in the terminal, not in the browser:</strong> the PKCS#11 module is not loaded in that browser, or the browser is a snap or Flatpak (see above).</li>
+  <li><strong>Reader "busy" or intermittent:</strong> another program may be holding it. GnuPG's <code>scdaemon</code> is a common culprit. Run <code>gpgconf --kill scdaemon</code> and try again.</li>
+  <li><strong>Works as root but not as your user:</strong> check polkit rules for pcscd on hardened systems, or your distro's documentation for smart card access.</li>
+</ul>
+<p>Next: <a href="/browsers/">browser setup</a>.</p>
+  <nav class="pager" aria-label="Previous and next guide">
+    <a class="prev" href="/setup/mac/"><span>&larr; Previous</span>macOS</a>
+    <a class="next" href="/mobile/"><span>Next &rarr;</span>ChromeOS and mobile</a>
+  </nav>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p><strong>MilitarySmartCards.com</strong> is a free, open-source guide for service members, DoD civilians and contractors using a Common Access Card on personal devices. <a href="https://github.com/danielneustadter/militarysmartcards.com" rel="noopener">Source on GitHub</a>.</p>
+      <p class="disclaimer"><strong>Unofficial resource. Not affiliated with or endorsed by the U.S. Department of Defense or any military branch.</strong> Verify important steps against <a href="/resources/">official sources</a>. Never enter your PIN on a website.</p>
+    </div>
+    <nav aria-label="Setup guides">
+      <h2>Setup</h2>
+      <ul>
+        <li><a href="/getting-started/">Getting started</a></li>
+        <li><a href="/cac-readers/">Card readers</a></li>
+        <li><a href="/dod-certificates/">DoD certificates</a></li>
+        <li><a href="/setup/windows/">Windows</a></li>
+        <li><a href="/setup/mac/">macOS</a></li>
+        <li><a href="/setup/linux/">Linux</a></li>
+        <li><a href="/mobile/">ChromeOS and mobile</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Using your CAC">
+      <h2>Use</h2>
+      <ul>
+        <li><a href="/browsers/">Browsers</a></li>
+        <li><a href="/signing/">Signing PDFs and email</a></li>
+        <li><a href="/af-vdi/">Air Force VDI</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Help">
+      <h2>Help</h2>
+      <ul>
+        <li><a href="/troubleshooting/">Troubleshooting</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+        <li><a href="/resources/">Resources</a></li>
+        <li><a href="/about/">About</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-meta">
+    <p>Last reviewed: December 2026</p>
+    <p>Open source under the MIT license. No cookies, no tracking.</p>
+  </div>
+</footer>
+<dialog id="search-dialog" class="search-dialog" aria-label="Search this site">
+  <div class="search-head">
+    <label for="search-input"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="visually-hidden">Search guides</span></label>
+    <input id="search-input" type="search" placeholder="Search guides" autocomplete="off" spellcheck="false" aria-controls="search-results">
+    <button type="button" class="icon-btn" id="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <p class="search-status" id="search-status" role="status"></p>
+  <ul class="search-results" id="search-results"></ul>
+</dialog>
+</body>
+</html>

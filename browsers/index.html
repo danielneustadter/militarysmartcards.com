@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browser setup: Edge, Chrome, Safari and Firefox | MilitarySmartCards.com</title>
+<meta name="description" content="Browser-specific CAC settings for Edge, Chrome, Safari and Firefox on Windows, macOS and Linux, including Firefox security devices and OS certificate trust.">
+<link rel="canonical" href="https://militarysmartcards.com/browsers/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1f4fbf">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MilitarySmartCards.com">
+<meta property="og:title" content="Browser setup: Edge, Chrome, Safari and Firefox | MilitarySmartCards.com">
+<meta property="og:description" content="Browser-specific CAC settings for Edge, Chrome, Safari and Firefox on Windows, macOS and Linux, including Firefox security devices and OS certificate trust.">
+<meta property="og:url" content="https://militarysmartcards.com/browsers/">
+<meta property="og:image" content="https://militarysmartcards.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MilitarySmartCards.com: unofficial CAC setup guides">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="2" y="5" width="28" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="6" y="10" width="8" height="7" rx="1.5" fill="currentColor"/><path d="M18 12h8M18 16h8M6 22h20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span>Military<strong>SmartCards</strong></span>
+    </a>
+    <nav class="top-nav" aria-label="Main">
+      <ul>
+        <li><a href="/getting-started/">Get started</a></li>
+        <li><a href="/dod-certificates/">Certificates</a></li>
+        <li><a href="/setup/windows/">Windows</a></li>
+        <li><a href="/setup/mac/">macOS</a></li>
+        <li><a href="/setup/linux/">Linux</a></li>
+        <li><a href="/troubleshooting/">Troubleshooting</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="search-open" hidden aria-label="Search this site" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="label-text">Search</span><span class="kbd-hint" aria-hidden="true">/</span>
+      </button>
+      <button type="button" class="icon-btn" id="theme-toggle" hidden aria-label="Switch theme">
+        <svg class="theme-icon-light" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="container guide-shell">
+  <aside class="sidebar">
+    <details class="sidebar-details" open>
+      <summary>All guides</summary>
+      <nav class="sidebar-nav" aria-label="Guides">
+        <div class="nav-group">
+          <p class="nav-group-title">Start here</p>
+          <ul>
+            <li><a href="/getting-started/">Getting started</a></li>
+            <li><a href="/cac-readers/">Card readers</a></li>
+            <li><a href="/dod-certificates/">DoD certificates</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <p class="nav-group-title">Set up your device</p>
+          <ul>
+            <li><a href="/setup/windows/">Windows</a></li>
+            <li><a href="/setup/mac/">macOS</a></li>
+            <li><a href="/setup/linux/">Linux</a></li>
+            <li><a href="/mobile/">ChromeOS and mobile</a></li>
+            <li><a href="/browsers/" aria-current="page">Browsers</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <p class="nav-group-title">Use your CAC</p>
+          <ul>
+            <li><a href="/signing/">Signing PDFs and email</a></li>
+            <li><a href="/af-vdi/">Air Force VDI</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <p class="nav-group-title">Help</p>
+          <ul>
+            <li><a href="/troubleshooting/">Troubleshooting</a></li>
+            <li><a href="/faq/">FAQ</a></li>
+            <li><a href="/resources/">Resources</a></li>
+            <li><a href="/about/">About</a></li>
+          </ul>
+        </div>
+      </nav>
+    </details>
+  </aside>
+  <main id="main" class="guide-main">
+    <article class="prose">
+      <header class="page-header">
+        <p class="eyebrow">Set up your device</p>
+        <h1>Browser setup: Edge, Chrome, Safari and Firefox</h1>
+        <p class="lede">Browser-specific CAC settings for Edge, Chrome, Safari and Firefox on Windows, macOS and Linux, including Firefox security devices and OS certificate trust.</p>
+      </header>
+<h2 id="summary">Summary</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th scope="col">Browser</th><th scope="col">Windows 11</th><th scope="col">macOS</th><th scope="col">Linux</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Edge</th><td>Works with the OS</td><td>Works with the OS</td><td>Add OpenSC to NSS</td></tr>
+      <tr><th scope="row">Chrome</th><td>Works with the OS</td><td>Works with the OS</td><td>Add OpenSC to NSS</td></tr>
+      <tr><th scope="row">Safari</th><td>Not available</td><td>Works with the OS</td><td>Not available</td></tr>
+      <tr><th scope="row">Firefox</th><td>Default on, check roots</td><td>Default on, check roots</td><td>Load OpenSC as a security device</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>"Works with the OS" means the browser reads client certificates from the operating system and trusts roots you installed there. Once your <a href="/getting-started/">OS setup</a> and <a href="/dod-certificates/">DoD certificates</a> are done, there is nothing browser-specific to change.</p>
+
+<h2 id="edge-chrome">Edge and Chrome</h2>
+<ul>
+  <li><strong>Windows and macOS:</strong> both use the system certificate store and keychain for your CAC. Chrome uses its own Chrome Root Store for public websites but still honors root certificates you or an administrator installed in the OS, which is how the DoD roots are trusted.</li>
+  <li><strong>Certificate manager:</strong> Chrome's is at <code>chrome://certificate-manager</code>, Edge's under Settings, Privacy, search and services, Security, Manage certificates.</li>
+  <li><strong>Linux:</strong> Chromium-based browsers read smart card certificates from an NSS database. Follow the <a href="/setup/linux/#browser">Linux browser step</a>.</li>
+</ul>
+
+<h2 id="safari">Safari</h2>
+<p>Safari uses the macOS keychain, including identities on an inserted smart card. If the picker does not appear, quit Safari completely, reinsert the card, and reopen.</p>
+
+<h2 id="firefox">Firefox</h2>
+<p>Firefox has its own certificate system, separate from the OS. Two things need to be true: Firefox can <strong>see your card</strong> (client certificates), and Firefox <strong>trusts the DoD roots</strong>.</p>
+<h3 id="firefox-win-mac">Windows and macOS</h3>
+<ol class="steps">
+  <li><strong>Client certificates from the OS</strong>Since Firefox 90, Firefox loads client certificates from the Windows certificate store and macOS keychain by default (<a href="https://blog.mozilla.org/security/2021/07/28/making-client-certificates-available-by-default-in-firefox-90/" rel="noopener">Mozilla announcement</a>). To check, open Settings, Privacy and Security, Certificates, <strong>Security Devices</strong>, and look for <em>OS Client Cert Module</em>. If it is missing, open <code>about:config</code> and set <code>security.osclientcerts.autoload</code> to <strong>true</strong>.</li>
+  <li><strong>Trust the DoD roots</strong>Firefox can trust roots you installed in the OS. In <code>about:config</code>, make sure <code>security.enterprise_roots.enabled</code> is <strong>true</strong>. Alternatively, import the DoD roots in Settings, Privacy and Security, Certificates, <strong>View Certificates</strong>, Authorities, Import, and tick "Trust this CA to identify websites".</li>
+  <li><strong>Restart and test</strong>Quit Firefox completely, reopen it, and visit a CAC-enabled site.</li>
+</ol>
+<div class="callout note">
+  <p><strong>Remove old modules.</strong> If Security Devices lists an old ActivClient or CACKey module alongside the OS Client Cert Module, the card can appear twice or not at all. Unload the old module unless you know you need it.</p>
+</div>
+
+<h3 id="linux">Linux</h3>
+<ol class="steps">
+  <li><strong>Open Security Devices</strong>Settings, Privacy and Security, Certificates, <strong>Security Devices</strong>.</li>
+  <li><strong>Check for p11-kit</strong>On some distributions a <em>p11-kit-proxy</em> or OpenSC module is already listed and your card appears under it. If so, skip to step 4.</li>
+  <li><strong>Load OpenSC</strong>Click <strong>Load</strong>, name it <em>OpenSC</em>, and type the module path, for example <code>/usr/lib/x86_64-linux-gnu/opensc-pkcs11.so</code> (Debian and Ubuntu) or <code>/usr/lib64/opensc-pkcs11.so</code> (Fedora). Find yours with <code>find /usr/lib* -name opensc-pkcs11.so</code>.</li>
+  <li><strong>Trust the DoD roots</strong>Import them under View Certificates, Authorities, and tick "Trust this CA to identify websites". The <code>security.enterprise_roots.enabled</code> setting does nothing on Linux. Some distributions, such as Fedora, build Firefox to use the system trust store through p11-kit, in which case the roots you added there already apply.</li>
+  <li><strong>Restart Firefox and test</strong>Ubuntu's snap Firefox also needs <code>sudo snap connect firefox:pcscd</code>. See <a href="/setup/linux/#snap-flatpak">snap and Flatpak browsers</a>.</li>
+</ol>
+
+<h2 id="picker">Certificate picker tips</h2>
+<ul>
+  <li><strong>For logins, choose the certificate issued by DOD ID CA,</strong> not DOD EMAIL CA. See <a href="/getting-started/#three-certificates">the certificates on your card</a>.</li>
+  <li><strong>Wrong choice remembered?</strong> Browsers cache your selection per site for the session. Quit the browser completely (on Windows check the system tray, on macOS use <kbd>Cmd</kbd>+<kbd>Q</kbd>) and try again. In Firefox, do not tick "Remember this decision" until you know the choice works.</li>
+  <li><strong>Several old cards listed?</strong> Expired identities can linger. Pick the one with the newest expiration date.</li>
+  <li><strong>No picker at all?</strong> Work through <a href="/troubleshooting/#no-cert">no certificate appears</a>.</li>
+</ul>
+
+<h2 id="ie">What about Internet Explorer?</h2>
+<p>Internet Explorer is retired, and the "IE settings" rituals in older CAC guides went with it. If a legacy DoD site still needs IE, Edge's IE mode can open it. Most sites work in any current browser.</p>
+<p>Next: <a href="/signing/">signing PDFs and email</a>.</p>
+  <nav class="pager" aria-label="Previous and next guide">
+    <a class="prev" href="/mobile/"><span>&larr; Previous</span>ChromeOS and mobile</a>
+    <a class="next" href="/signing/"><span>Next &rarr;</span>Signing PDFs and email</a>
+  </nav>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p><strong>MilitarySmartCards.com</strong> is a free, open-source guide for service members, DoD civilians and contractors using a Common Access Card on personal devices. <a href="https://github.com/danielneustadter/militarysmartcards.com" rel="noopener">Source on GitHub</a>.</p>
+      <p class="disclaimer"><strong>Unofficial resource. Not affiliated with or endorsed by the U.S. Department of Defense or any military branch.</strong> Verify important steps against <a href="/resources/">official sources</a>. Never enter your PIN on a website.</p>
+    </div>
+    <nav aria-label="Setup guides">
+      <h2>Setup</h2>
+      <ul>
+        <li><a href="/getting-started/">Getting started</a></li>
+        <li><a href="/cac-readers/">Card readers</a></li>
+        <li><a href="/dod-certificates/">DoD certificates</a></li>
+        <li><a href="/setup/windows/">Windows</a></li>
+        <li><a href="/setup/mac/">macOS</a></li>
+        <li><a href="/setup/linux/">Linux</a></li>
+        <li><a href="/mobile/">ChromeOS and mobile</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Using your CAC">
+      <h2>Use</h2>
+      <ul>
+        <li><a href="/browsers/">Browsers</a></li>
+        <li><a href="/signing/">Signing PDFs and email</a></li>
+        <li><a href="/af-vdi/">Air Force VDI</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Help">
+      <h2>Help</h2>
+      <ul>
+        <li><a href="/troubleshooting/">Troubleshooting</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+        <li><a href="/resources/">Resources</a></li>
+        <li><a href="/about/">About</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-meta">
+    <p>Last reviewed: December 2026</p>
+    <p>Open source under the MIT license. No cookies, no tracking.</p>
+  </div>
+</footer>
+<dialog id="search-dialog" class="search-dialog" aria-label="Search this site">
+  <div class="search-head">
+    <label for="search-input"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="visually-hidden">Search guides</span></label>
+    <input id="search-input" type="search" placeholder="Search guides" autocomplete="off" spellcheck="false" aria-controls="search-results">
+    <button type="button" class="icon-btn" id="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <p class="search-status" id="search-status" role="status"></p>
+  <ul class="search-results" id="search-results"></ul>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAC setup on Windows 11 | MilitarySmartCards.com</title>
+<meta name="description" content="Set up a DoD CAC on Windows 11: reader, DoD certificates, smart card services, the right PIN prompt, and the 2025 smart card update.">
+<link rel="canonical" href="https://militarysmartcards.com/setup/windows/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1f4fbf">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MilitarySmartCards.com">
+<meta property="og:title" content="CAC setup on Windows 11 | MilitarySmartCards.com">
+<meta property="og:description" content="Set up a DoD CAC on Windows 11: reader, DoD certificates, smart card services, the right PIN prompt, and the 2025 smart card update.">
+<meta property="og:url" content="https://militarysmartcards.com/setup/windows/">
+<meta property="og:image" content="https://militarysmartcards.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MilitarySmartCards.com: unofficial CAC setup guides">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="2" y="5" width="28" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="6" y="10" width="8" height="7" rx="1.5" fill="currentColor"/><path d="M18 12h8M18 16h8M6 22h20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span>Military<strong>SmartCards</strong></span>
+    </a>
+    <nav class="top-nav" aria-label="Main">
+      <ul>
+        <li><a href="/getting-started/">Get started</a></li>
+        <li><a href="/dod-certificates/">Certificates</a></li>
+        <li><a href="/setup/windows/" aria-current="page">Windows</a></li>
+        <li><a href="/setup/mac/">macOS</a></li>
+        <li><a href="/setup/linux/">Linux</a></li>
+        <li><a href="/troubleshooting/">Troubleshooting</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="search-open" hidden aria-label="Search this site" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="label-text">Search</span><span class="kbd-hint" aria-hidden="true">/</span>
+      </button>
+      <button type="button" class="icon-btn" id="theme-toggle" hidden aria-label="Switch theme">
+        <svg class="theme-icon-light" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="container guide-shell">
+  <aside class="sidebar">
+    <details class="sidebar-details" open>
+      <summary>All guides</summary>
+      <nav class="sidebar-nav" aria-label="Guides">
+        <div class="nav-group">
+          <p class="nav-group-title">Start here</p>
+          <ul>
+            <li><a href="/getting-started/">Getting started</a></li>
+            <li><a href="/cac-readers/">Card readers</a></li>
+            <li><a href="/dod-certificates/">DoD certificates</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <p class="nav-group-title">Set up your device</p>
+          <ul>
+            <li><a href="/setup/windows/" aria-current="page">Windows</a></li>
+            <li><a href="/setup/mac/">macOS</a></li>
+            <li><a href="/setup/linux/">Linux</a></li>
+            <li><a href="/mobile/">ChromeOS and mobile</a></li>
+            <li><a href="/browsers/">Browsers</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <p class="nav-group-title">Use your CAC</p>
+          <ul>
+            <li><a href="/signing/">Signing PDFs and email</a></li>
+            <li><a href="/af-vdi/">Air Force VDI</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <p class="nav-group-title">Help</p>
+          <ul>
+            <li><a href="/troubleshooting/">Troubleshooting</a></li>
+            <li><a href="/faq/">FAQ</a></li>
+            <li><a href="/resources/">Resources</a></li>
+            <li><a href="/about/">About</a></li>
+          </ul>
+        </div>
+      </nav>
+    </details>
+  </aside>
+  <main id="main" class="guide-main">
+    <article class="prose">
+      <header class="page-header">
+        <p class="eyebrow">Set up your device</p>
+        <h1>CAC setup on Windows 11</h1>
+        <p class="lede">Set up a DoD CAC on Windows 11: reader, DoD certificates, smart card services, the right PIN prompt, and the 2025 smart card update.</p>
+      </header>
+<h2 id="before">Before you start</h2>
+<ul>
+  <li>A <a href="/cac-readers/">CCID smart card reader</a> plugged directly into the PC.</li>
+  <li>Windows 11 with current updates. Windows 10 reached end of support on October 14, 2025. The steps below still apply to it, but an unsupported OS is a poor place to use your CAC.</li>
+  <li>About ten minutes.</li>
+</ul>
+<div class="callout ok">
+  <p><strong>No middleware needed.</strong> Windows includes a smart card service and a built-in PIV driver that read the CAC. For most people setup is: insert card, install DoD certificates, log in.</p>
+</div>
+
+<h2 id="steps">Step by step</h2>
+<ol class="steps">
+  <li><strong>Plug in the reader</strong>Windows installs a CCID reader automatically. In Device Manager (<kbd>Win</kbd>+<kbd>X</kbd>, then Device Manager) it appears under <em>Smart card readers</em>.</li>
+  <li><strong>Insert your CAC</strong>Chip first, contacts up on flat readers. On first insertion Windows reads the card and copies its certificates into your personal store. This can take up to a minute.</li>
+  <li><strong>Install the DoD certificates</strong>Run DISA's <a href="/dod-certificates/#installroot">InstallRoot</a> or the community <a href="/dod-certificates/#fossroot">fossroot</a>. This is the step most people skip, and it causes most login failures.</li>
+  <li><strong>Confirm Windows sees the card</strong>Press <kbd>Win</kbd>+<kbd>R</kbd>, run <code>certmgr.msc</code>, and open <em>Personal</em>, then <em>Certificates</em>. You should see certificates with your name, issued by <code>DOD ID CA-##</code> and <code>DOD EMAIL CA-##</code>. If they are missing, see <a href="#services">the services check</a>.</li>
+  <li><strong>Log in to a site</strong>In Edge or Chrome, open a CAC-enabled site, choose the certificate issued by <strong>DOD ID CA</strong>, and enter your PIN in the Windows Security prompt.</li>
+</ol>
+
+<h2 id="services">If the card is not detected</h2>
+<p>Two Windows services do the work. Check them in PowerShell:</p>
+<pre><code>Get-Service SCardSvr, CertPropSvc | Select-Object Name, Status, StartType</code></pre>
+<ol class="steps">
+  <li><strong>Smart Card (SCardSvr)</strong>Should be <em>Running</em>. Its startup type is normally Automatic or Manual (Trigger Start), which means it starts when a reader appears. If it will not start, open <code>services.msc</code>, set it to Automatic, and start it.</li>
+  <li><strong>Certificate Propagation (CertPropSvc)</strong>Copies certificates from the card into your profile. Set it to Automatic, start it, then remove and reinsert the card.</li>
+  <li><strong>Ask Windows what it sees</strong>This command lists readers, the card and its certificates. It may prompt for your PIN. You can press Cancel and still read most of the output.
+<pre><code>certutil -scinfo</code></pre>
+  </li>
+</ol>
+
+<h2 id="pin-prompt">The right PIN prompt</h2>
+<p>When Windows asks for a PIN during a CAC login, the dialog should mention a <strong>smart card</strong>. If it shows your face, fingerprint or Windows Hello PIN instead, choose <strong>More choices</strong> and pick the smart card option. Your Windows Hello PIN and your CAC PIN are different, and wrong guesses on the smart card prompt count toward the card's three-try lockout.</p>
+
+<h2 id="activclient">ActivClient and old utilities</h2>
+<p>ActivClient is licensed middleware used on some government machines. It is not a free public download and is rarely needed at home. If an old copy of ActivClient or a reader vendor's card utility is installed, it can conflict with the native stack. Uninstalling it and rebooting fixes many "worked yesterday" cases.</p>
+<div class="callout warn">
+  <p><strong>October 2025 change.</strong> Windows updates released on or after October 14, 2025 changed how certificates copied from smart cards store their keys (from the older CSP interface to the modern KSP interface). Current browsers are unaffected, but some old middleware and apps broke. If a CAC workflow stopped right after an update, remove old middleware and update the app first. Background: <a href="https://support.microsoft.com/en-us/servicing/os/windows/2025/11/guidance-for-certificate-handling-for-smart-card-propagated-certificates" rel="noopener">Microsoft's guidance on smart card propagated certificates</a>.</p>
+</div>
+
+<h2 id="browsers">Browsers on Windows</h2>
+<ul>
+  <li><strong>Edge and Chrome</strong> use the Windows certificate store. Nothing extra to configure.</li>
+  <li><strong>Firefox</strong> reads the card through Windows by default in current versions, but it is worth a quick check. See <a href="/browsers/#firefox">Firefox</a>.</li>
+  <li><strong>Legacy sites</strong> that demand Internet Explorer can usually be opened in Edge's IE mode if the site owner requires it.</li>
+</ul>
+
+<h2 id="arm-vm">Windows on Arm and virtual machines</h2>
+<p>Windows on Arm (for example Snapdragon laptops) uses the same built-in smart card stack, and CCID readers need no driver. In a virtual machine, attach the USB reader to the guest, not the host. Only one OS can use the reader at a time.</p>
+<p>Next: <a href="/browsers/">browser setup</a> or <a href="/signing/">signing PDFs and email</a>.</p>
+  <nav class="pager" aria-label="Previous and next guide">
+    <a class="prev" href="/dod-certificates/"><span>&larr; Previous</span>DoD certificates</a>
+    <a class="next" href="/setup/mac/"><span>Next &rarr;</span>macOS</a>
+  </nav>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p><strong>MilitarySmartCards.com</strong> is a free, open-source guide for service members, DoD civilians and contractors using a Common Access Card on personal devices. <a href="https://github.com/danielneustadter/militarysmartcards.com" rel="noopener">Source on GitHub</a>.</p>
+      <p class="disclaimer"><strong>Unofficial resource. Not affiliated with or endorsed by the U.S. Department of Defense or any military branch.</strong> Verify important steps against <a href="/resources/">official sources</a>. Never enter your PIN on a website.</p>
+    </div>
+    <nav aria-label="Setup guides">
+      <h2>Setup</h2>
+      <ul>
+        <li><a href="/getting-started/">Getting started</a></li>
+        <li><a href="/cac-readers/">Card readers</a></li>
+        <li><a href="/dod-certificates/">DoD certificates</a></li>
+        <li><a href="/setup/windows/">Windows</a></li>
+        <li><a href="/setup/mac/">macOS</a></li>
+        <li><a href="/setup/linux/">Linux</a></li>
+        <li><a href="/mobile/">ChromeOS and mobile</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Using your CAC">
+      <h2>Use</h2>
+      <ul>
+        <li><a href="/browsers/">Browsers</a></li>
+        <li><a href="/signing/">Signing PDFs and email</a></li>
+        <li><a href="/af-vdi/">Air Force VDI</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Help">
+      <h2>Help</h2>
+      <ul>
+        <li><a href="/troubleshooting/">Troubleshooting</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+        <li><a href="/resources/">Resources</a></li>
+        <li><a href="/about/">About</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-meta">
+    <p>Last reviewed: December 2026</p>
+    <p>Open source under the MIT license. No cookies, no tracking.</p>
+  </div>
+</footer>
+<dialog id="search-dialog" class="search-dialog" aria-label="Search this site">
+  <div class="search-head">
+    <label for="search-input"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="visually-hidden">Search guides</span></label>
+    <input id="search-input" type="search" placeholder="Search guides" autocomplete="off" spellcheck="false" aria-controls="search-results">
+    <button type="button" class="icon-btn" id="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <p class="search-status" id="search-status" role="status"></p>
+  <ul class="search-results" id="search-results"></ul>
+</dialog>
+</body>
+</html>

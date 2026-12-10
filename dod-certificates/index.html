@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installing the DoD certificates | MilitarySmartCards.com</title>
+<meta name="description" content="Install and verify the DoD root and intermediate certificates with DISA InstallRoot, the open-source fossroot, or the official DISA bundle on Windows, macOS and Linux.">
+<link rel="canonical" href="https://militarysmartcards.com/dod-certificates/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1f4fbf">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MilitarySmartCards.com">
+<meta property="og:title" content="Installing the DoD certificates | MilitarySmartCards.com">
+<meta property="og:description" content="Install and verify the DoD root and intermediate certificates with DISA InstallRoot, the open-source fossroot, or the official DISA bundle on Windows, macOS and Linux.">
+<meta property="og:url" content="https://militarysmartcards.com/dod-certificates/">
+<meta property="og:image" content="https://militarysmartcards.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MilitarySmartCards.com: unofficial CAC setup guides">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="2" y="5" width="28" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="6" y="10" width="8" height="7" rx="1.5" fill="currentColor"/><path d="M18 12h8M18 16h8M6 22h20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span>Military<strong>SmartCards</strong></span>
+    </a>
+    <nav class="top-nav" aria-label="Main">
+      <ul>
+        <li><a href="/getting-started/">Get started</a></li>
+        <li><a href="/dod-certificates/" aria-current="page">Certificates</a></li>
+        <li><a href="/setup/windows/">Windows</a></li>
+        <li><a href="/setup/mac/">macOS</a></li>
+        <li><a href="/setup/linux/">Linux</a></li>
+        <li><a href="/troubleshooting/">Troubleshooting</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="search-open" hidden aria-label="Search this site" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="label-text">Search</span><span class="kbd-hint" aria-hidden="true">/</span>
+      </button>
+      <button type="button" class="icon-btn" id="theme-toggle" hidden aria-label="Switch theme">
+        <svg class="theme-icon-light" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="container guide-shell">
+  <aside class="sidebar">
+    <details class="sidebar-details" open>
+      <summary>All guides</summary>
+      <nav class="sidebar-nav" aria-label="Guides">
+        <div class="nav-group">
+          <p class="nav-group-title">Start here</p>
+          <ul>
+            <li><a href="/getting-started/">Getting started</a></li>
+            <li><a href="/cac-readers/">Card readers</a></li>
+            <li><a href="/dod-certificates/" aria-current="page">DoD certificates</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <p class="nav-group-title">Set up your device</p>
+          <ul>
+            <li><a href="/setup/windows/">Windows</a></li>
+            <li><a href="/setup/mac/">macOS</a></li>
+            <li><a href="/setup/linux/">Linux</a></li>
+            <li><a href="/mobile/">ChromeOS and mobile</a></li>
+            <li><a href="/browsers/">Browsers</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <p class="nav-group-title">Use your CAC</p>
+          <ul>
+            <li><a href="/signing/">Signing PDFs and email</a></li>
+            <li><a href="/af-vdi/">Air Force VDI</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <p class="nav-group-title">Help</p>
+          <ul>
+            <li><a href="/troubleshooting/">Troubleshooting</a></li>
+            <li><a href="/faq/">FAQ</a></li>
+            <li><a href="/resources/">Resources</a></li>
+            <li><a href="/about/">About</a></li>
+          </ul>
+        </div>
+      </nav>
+    </details>
+  </aside>
+  <main id="main" class="guide-main">
+    <article class="prose">
+      <header class="page-header">
+        <p class="eyebrow">Start here</p>
+        <h1>Installing the DoD certificates</h1>
+        <p class="lede">Install and verify the DoD root and intermediate certificates with DISA InstallRoot, the open-source fossroot, or the official DISA bundle on Windows, macOS and Linux.</p>
+      </header>
+<h2 id="why">Why you need these</h2>
+<p>Commercial websites use certificates from authorities your computer already trusts. The DoD runs its own public key infrastructure (PKI), and Windows, macOS and Linux do not ship with its root certificates. Until you install the DoD root and intermediate certificate authorities (CAs), DoD sites can show "not private" warnings, half load, or fail to ask for your CAC at all.</p>
+<div class="callout danger">
+  <p><strong>Get certificates only from DISA or a tool that verifies DISA's files.</strong> The official source is the DoD Cyber Exchange PKI/PKE page: <a href="https://public.cyber.mil/pki-pke/" rel="noopener">public.cyber.mil/pki-pke</a> (it may redirect to cyber.mil). Never install a "DoD root certificate" from a forum, file-sharing site or email attachment. A malicious root certificate lets an attacker impersonate any website to your computer.</p>
+</div>
+
+<h2 id="choose">Choose a method</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th scope="col">Method</th><th scope="col">Platforms</th><th scope="col">Who makes it</th><th scope="col">Best for</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#installroot">InstallRoot</a></td><td>Windows</td><td><span class="badge official">Official</span> DISA</td><td>Most Windows users</td></tr>
+      <tr><td><a href="#fossroot">fossroot</a></td><td>Windows, macOS, Linux</td><td><span class="badge community">Community</span> open source</td><td>Mac and Linux users, anyone who wants a preview of changes</td></tr>
+      <tr><td><a href="#manual">Manual bundle import</a></td><td>Any OS</td><td><span class="badge official">Official</span> DISA bundle</td><td>macOS, Linux, ChromeOS, locked-down setups</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="installroot">Windows: DISA InstallRoot</h2>
+<p>InstallRoot is DISA's free Windows tool that installs the DoD root and intermediate CAs into the Windows certificate store, which Edge, Chrome and most Windows apps use. At the time of review the current release is InstallRoot 5.6. Always download the newest version listed on the official page.</p>
+<ol class="steps">
+  <li><strong>Open the official tools page</strong>Go to <a href="https://public.cyber.mil/pki-pke/" rel="noopener">public.cyber.mil/pki-pke</a> and open the <strong>Tools</strong> section for end users. Find InstallRoot.</li>
+  <li><strong>Pick the right installer</strong>For a personal PC, the <strong>NIPR Non-Administrator</strong> 64-bit Windows installer is the usual choice. It installs certificates for your Windows account without needing admin rights. The administrator version installs for every user on the PC.</li>
+  <li><strong>Install and run InstallRoot</strong>Accept the defaults, launch InstallRoot when the installer offers, and choose <strong>Install Certificates</strong> for the DoD group. Wait for the success message.</li>
+  <li><strong>Restart your browsers</strong>Close every browser window (check the system tray) and reopen. Browsers read certificate stores at startup.</li>
+</ol>
+<p class="small">DISA publishes an InstallRoot user guide on the same page. Windows on Arm: if the installer you downloaded does not run, check the page for an Arm build, or use fossroot or the manual method.</p>
+
+<h2 id="fossroot">fossroot: open-source alternative <span class="badge community">Community</span></h2>
+<div class="callout community">
+  <p><strong>Unofficial.</strong> fossroot is a community project by this site's author. It is not made, reviewed or endorsed by DISA or the DoD. It downloads DISA's own certificate bundle, so you can always fall back to InstallRoot or the manual method.</p>
+</div>
+<p><a href="https://github.com/danielneustadter/fossroot" rel="noopener">fossroot</a> is a free, open-source (MIT or Apache-2.0) tool for Windows 10 and 11, macOS 11 and later, and Linux. It fetches the official DoD bundle from DISA, verifies it, shows you exactly which certificates it will add or remove, and touches only DoD-managed CAs. It has a graphical app and a command line.</p>
+<ol class="steps">
+  <li><strong>Download from GitHub Releases</strong>Get the download for your system from the <a href="https://github.com/danielneustadter/fossroot/releases" rel="noopener">fossroot releases page</a>: an <code>.exe</code> for Windows, a <code>.dmg</code> for macOS, and an AppImage, <code>.deb</code> or <code>.rpm</code> for Linux. Each is a single self-contained program, and the project README explains each format and how to verify the download against the published SHA-256 checksums.</li>
+  <li><strong>Check, then install</strong>Run it from a terminal (or use the app):
+<pre><code>fossroot status     # read-only report: what is installed, what is missing
+fossroot install    # add missing DoD CAs for your user account</code></pre>
+  </li>
+  <li><strong>Optional: machine-wide and cleanup</strong>With admin or sudo rights, install for every account and remove retired DoD CAs:
+<pre><code>fossroot install --machine --prune</code></pre>
+  </li>
+</ol>
+<p class="small">macOS may block the app the first time because it is not yet notarized by Apple. Use Apple's normal process: System Settings, Privacy and Security, then <strong>Open Anyway</strong>, only if you downloaded it from the official GitHub releases page. To undo everything fossroot added, run <code>fossroot remove</code>.</p>
+
+<h2 id="manual">Manual install from the DISA bundle</h2>
+<p>DISA publishes the DoD CAs as a ZIP file called <strong>PKI CA Certificate Bundles: PKCS#7 for DoD PKI Only</strong>, in the trust store area of the <a href="https://public.cyber.mil/pki-pke/" rel="noopener">PKI/PKE page</a>. The version number in the file name changes whenever DISA adds or retires a CA, so always take the newest one. The examples below use <code>vX_Y</code> in place of the real version.</p>
+<ol class="steps">
+  <li><strong>Download and unzip the bundle</strong>Inside you will find <code>.p7b</code> files (DER and PEM encoded), a README, and checksum information.</li>
+  <li><strong>Verify the download</strong>Compare the SHA-256 hash of the file you will import with the value DISA provides in the ZIP.
+<pre><code># macOS
+shasum -a 256 Certificates_PKCS7_vX_Y_DoD.pem.p7b
+
+# Linux
+sha256sum Certificates_PKCS7_vX_Y_DoD.pem.p7b
+
+# Windows PowerShell
+Get-FileHash .\Certificates_PKCS7_vX_Y_DoD.der.p7b -Algorithm SHA256</code></pre>
+  </li>
+</ol>
+
+<h3 id="manual-windows">Windows (manual)</h3>
+<p>Double-click the <code>.der.p7b</code> file, select the certificates folder in the window that opens, and import each <strong>DoD Root CA</strong> into <em>Trusted Root Certification Authorities</em> and the other CAs into <em>Intermediate Certification Authorities</em>. InstallRoot or fossroot does this for you and is less error-prone.</p>
+
+<h3 id="mac">macOS</h3>
+<ol class="steps">
+  <li><strong>Open Keychain Access</strong>On macOS 15 Sequoia and later, Keychain Access is no longer in the Utilities folder. Press <kbd>Cmd</kbd>+<kbd>Space</kbd>, type <em>Keychain Access</em>, and press Return.</li>
+  <li><strong>Import the bundle</strong>Select the <strong>login</strong> keychain (or <strong>System</strong>, to cover every account), then choose File, Import Items, and pick the <code>.p7b</code> file. Authenticate if asked.</li>
+  <li><strong>Trust only the roots</strong>Search for <em>DoD Root CA</em>. Double-click each root (at last review the bundle contains DoD Root CA 3, 4, 5 and 6), expand <strong>Trust</strong>, and set <em>When using this certificate</em> to <strong>Always Trust</strong>. Leave the intermediate CAs at their defaults. They inherit trust from the roots.</li>
+  <li><strong>Restart your browsers</strong>Quit Safari, Chrome or Edge completely (<kbd>Cmd</kbd>+<kbd>Q</kbd>) and reopen.</li>
+</ol>
+
+<h3 id="linux">Linux</h3>
+<p>Convert the bundle to individual PEM files and add them to the system trust store. Run these in the folder where you unzipped the bundle.</p>
+<pre><code># Extract all certificates from the bundle
+openssl pkcs7 -in Certificates_PKCS7_vX_Y_DoD.pem.p7b -print_certs -out dod_all.pem
+
+# Split into one file per certificate (dod-001.crt, dod-002.crt, ...)
+awk '/-----BEGIN CERTIFICATE-----/{n++; f=sprintf("dod-%03d.crt", n)} f{print > f} /-----END CERTIFICATE-----/{close(f); f=""}' dod_all.pem</code></pre>
+<p>Then install them for your distribution:</p>
+<pre><code># Debian, Ubuntu, Mint
+sudo mkdir -p /usr/local/share/ca-certificates/dod
+sudo cp dod-*.crt /usr/local/share/ca-certificates/dod/
+sudo update-ca-certificates
+
+# Fedora, RHEL, Rocky, Alma, Arch (p11-kit based)
+sudo cp dod-*.crt /etc/pki/ca-trust/source/anchors/       # Fedora and RHEL family
+# sudo cp dod-*.crt /etc/ca-certificates/trust-source/anchors/   # Arch
+sudo update-ca-trust</code></pre>
+<p>Command-line tools and many apps use this store right away. Firefox keeps its own trust settings, and Chrome on Linux reads client certificates through NSS, so finish with the <a href="/browsers/#linux">Linux browser steps</a>.</p>
+
+<h2 id="verify">Verify it worked</h2>
+<pre><code># Windows PowerShell: list installed DoD roots
+Get-ChildItem Cert:\CurrentUser\Root, Cert:\LocalMachine\Root |
+  Where-Object Subject -like '*DoD Root CA*' |
+  Select-Object Subject, NotAfter
+
+# macOS
+security find-certificate -a -c "DoD Root CA" | grep labl
+
+# Linux (p11-kit)
+trust list | grep -i "DoD Root CA"</code></pre>
+<ul class="checklist">
+  <li>DoD sites load without certificate warnings.</li>
+  <li>In the browser's certificate viewer, the chain for a DoD site ends at a <strong>DoD Root CA</strong>.</li>
+  <li>The CAC certificate picker appears where it used to fail silently.</li>
+</ul>
+<p class="small">Not every .mil site uses DoD certificates. Some public-facing sites use commercial certificates that your computer already trusts, so a site that works before you install anything is normal.</p>
+
+<h2 id="keeping-current">Keeping current</h2>
+<p>DISA adds new CAs and retires old ones every year or two. When a site that worked for years starts showing trust errors, re-run InstallRoot, run <code>fossroot status</code>, or import the newest bundle. Remove retired CAs only with a tool that knows which ones are DoD-managed (InstallRoot or <code>fossroot install --prune</code>), not by hand.</p>
+<p>Certificates in place? Continue with your OS guide: <a href="/setup/windows/">Windows</a>, <a href="/setup/mac/">macOS</a>, <a href="/setup/linux/">Linux</a>, <a href="/mobile/">ChromeOS and mobile</a>.</p>
+  <nav class="pager" aria-label="Previous and next guide">
+    <a class="prev" href="/cac-readers/"><span>&larr; Previous</span>Card readers</a>
+    <a class="next" href="/setup/windows/"><span>Next &rarr;</span>Windows</a>
+  </nav>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p><strong>MilitarySmartCards.com</strong> is a free, open-source guide for service members, DoD civilians and contractors using a Common Access Card on personal devices. <a href="https://github.com/danielneustadter/militarysmartcards.com" rel="noopener">Source on GitHub</a>.</p>
+      <p class="disclaimer"><strong>Unofficial resource. Not affiliated with or endorsed by the U.S. Department of Defense or any military branch.</strong> Verify important steps against <a href="/resources/">official sources</a>. Never enter your PIN on a website.</p>
+    </div>
+    <nav aria-label="Setup guides">
+      <h2>Setup</h2>
+      <ul>
+        <li><a href="/getting-started/">Getting started</a></li>
+        <li><a href="/cac-readers/">Card readers</a></li>
+        <li><a href="/dod-certificates/">DoD certificates</a></li>
+        <li><a href="/setup/windows/">Windows</a></li>
+        <li><a href="/setup/mac/">macOS</a></li>
+        <li><a href="/setup/linux/">Linux</a></li>
+        <li><a href="/mobile/">ChromeOS and mobile</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Using your CAC">
+      <h2>Use</h2>
+      <ul>
+        <li><a href="/browsers/">Browsers</a></li>
+        <li><a href="/signing/">Signing PDFs and email</a></li>
+        <li><a href="/af-vdi/">Air Force VDI</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Help">
+      <h2>Help</h2>
+      <ul>
+        <li><a href="/troubleshooting/">Troubleshooting</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+        <li><a href="/resources/">Resources</a></li>
+        <li><a href="/about/">About</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-meta">
+    <p>Last reviewed: December 2026</p>
+    <p>Open source under the MIT license. No cookies, no tracking.</p>
+  </div>
+</footer>
+<dialog id="search-dialog" class="search-dialog" aria-label="Search this site">
+  <div class="search-head">
+    <label for="search-input"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="visually-hidden">Search guides</span></label>
+    <input id="search-input" type="search" placeholder="Search guides" autocomplete="off" spellcheck="false" aria-controls="search-results">
+    <button type="button" class="icon-btn" id="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <p class="search-status" id="search-status" role="status"></p>
+  <ul class="search-results" id="search-results"></ul>
+</dialog>
+</body>
+</html>
