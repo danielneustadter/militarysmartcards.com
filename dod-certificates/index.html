@@ -20,9 +20,9 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/style.css?v=2026121101">
 <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<script src="/js/main.js" defer></script>
+<script src="/js/main.js?v=2026121101" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -136,9 +136,9 @@
 <div class="callout community">
   <p><strong>Unofficial.</strong> fossroot is a community project by this site's author. It is not made, reviewed or endorsed by DISA or the DoD. It downloads DISA's own certificate bundle, so you can always fall back to InstallRoot or the manual method.</p>
 </div>
-<p><a href="https://github.com/danielneustadter/fossroot" rel="noopener">fossroot</a> is a free, open-source (MIT or Apache-2.0) tool for Windows 10 and 11, macOS 11 and later, and Linux. It fetches the official DoD bundle from DISA, verifies it, shows you exactly which certificates it will add or remove, and touches only DoD-managed CAs. It has a graphical app and a command line.</p>
+<p><a href="https://fossroot.com" rel="noopener">Fossroot</a> (<a href="https://fossroot.com" rel="noopener">fossroot.com</a>, source on <a href="https://github.com/danielneustadter/fossroot" rel="noopener">GitHub</a>) is the community tool this site recommends. It is a free, open-source (MIT or Apache-2.0) tool for Windows 10 and 11, macOS 11 and later, and Linux. It fetches the official DoD bundle from DISA, verifies it, shows you exactly which certificates it will add or remove, and touches only DoD-managed CAs. It has a graphical app and a command line.</p>
 <ol class="steps">
-  <li><strong>Download from GitHub Releases</strong>Get the download for your system from the <a href="https://github.com/danielneustadter/fossroot/releases" rel="noopener">fossroot releases page</a>: an <code>.exe</code> for Windows, a <code>.dmg</code> for macOS, and an AppImage, <code>.deb</code> or <code>.rpm</code> for Linux. Each is a single self-contained program, and the project README explains each format and how to verify the download against the published SHA-256 checksums.</li>
+  <li><strong>Download from GitHub Releases</strong>Get the download for your system from <a href="https://fossroot.com/#downloads" rel="noopener">fossroot.com</a> or the <a href="https://github.com/danielneustadter/fossroot/releases" rel="noopener">fossroot releases page</a>: an <code>.exe</code> for Windows, a <code>.dmg</code> for macOS, and an AppImage, <code>.deb</code> or <code>.rpm</code> for Linux. Each is a single self-contained program, and the project README explains each format and how to verify the download against the published SHA-256 checksums.</li>
   <li><strong>Check, then install</strong>Run it from a terminal (or use the app):
 <pre><code>fossroot status     # read-only report: what is installed, what is missing
 fossroot install    # add missing DoD CAs for your user account</code></pre>
@@ -227,6 +227,14 @@ trust list | grep -i "DoD Root CA"</code></pre>
   <div class="container footer-grid">
     <div class="footer-about">
       <p><strong>MilitarySmartCards.com</strong> is a free, open-source guide for service members, DoD civilians and contractors using a Common Access Card on personal devices. <a href="https://github.com/danielneustadter/militarysmartcards.com" rel="noopener">Source on GitHub</a>.</p>
+      <div class="footer-dev">
+        <a class="dev-photo" href="https://danielneustadter.com" rel="noopener"><img src="/assets/daniel-neustadter.jpg" width="56" height="56" alt="Daniel Neustadter" loading="lazy" decoding="async"></a>
+        <div>
+          <p class="dev-line">Built and maintained by <a href="https://danielneustadter.com" rel="noopener">Daniel Neustadter</a></p>
+          <p class="dev-links"><a href="https://github.com/danielneustadter" rel="noopener">GitHub</a> <span aria-hidden="true">&middot;</span> <a href="https://danielneustadter.com" rel="noopener">danielneustadter.com</a></p>
+        </div>
+      </div>
+      <p class="footer-recommend"><strong>Recommended tool:</strong> <a href="https://fossroot.com" rel="noopener">Fossroot</a>, a free, open-source installer for the DoD certificates on Windows, macOS and Linux, from the same developer.</p>
       <p class="disclaimer"><strong>Unofficial resource. Not affiliated with or endorsed by the U.S. Department of Defense or any military branch.</strong> Verify important steps against <a href="/resources/">official sources</a>. Never enter your PIN on a website.</p>
     </div>
     <nav aria-label="Setup guides">

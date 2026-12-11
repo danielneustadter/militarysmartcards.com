@@ -738,3 +738,20 @@ details.fold[open] > summary { border-bottom: 1px solid var(--border); }
   body { font-size: 11pt; }
   a { color: inherit; }
 }
+
+/* Developer credit and companion-tool recommendation */
+.footer-dev { display: flex; align-items: center; gap: 0.85rem; margin: 0 0 0.85rem; }
+.footer-dev .dev-photo { flex: none; border-radius: 50%; line-height: 0; }
+.footer-dev img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border-strong); background: #fff; }
+.footer-dev p { margin: 0; }
+.footer-dev .dev-line { color: var(--text); font-weight: 600; }
+.footer-dev .dev-links { font-size: 0.9em; }
+.footer-recommend { padding: 0.6rem 0.8rem; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius-sm); background: var(--bg-tint); }
+.dev-card { display: flex; gap: 1.25rem; align-items: flex-start; padding: 1.25rem; margin: 1rem 0 1.5rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-raised); box-shadow: var(--shadow); }
+.dev-card img { flex: none; width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid var(--border-strong); background: #fff; }
+.dev-card p { margin: 0 0 0.6rem; }
+.dev-card p:last-child { margin-bottom: 0; }
+.dev-card .dev-name { font-size: 1.2rem; font-weight: 700; }
+@media (max-width: 560px) {
+  .dev-card { flex-direction: column; align-items: center; text-align: center; }
+}
